@@ -1,0 +1,134 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-frontend-create-job-screen-component-with-a-form-containing-taskname-text-input-payload-json-textarea-and-priority-low-medium-high-on-submit-validate-that-payload-is-valid-json-client-side-then-call-the-backend-create-job-method-on-success-the-new-job-must-appear-in-the-jobs-list-with-status-pending",
+      "featureTitle": "Build a frontend Create Job screen/component with a form containing: taskName (text input), payload (JSON textarea), and priority (Low/Medium/High). On submit, validate that payload is valid JSON client-side, then call the backend create-job method; on success, the new job must appear in the jobs list with status pending.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useJobs.ts",
+        "frontend/src/pages/CreateJob.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-jobs-dashboard-ui-in-react-tailwind-shadcn-components-that-lists-jobs-in-a-table-with-columns-including-at-least-taskname-priority-status-createdat-updatedat-and-actions-add-filters-for-status-pending-running-completed-and-priority-low-medium-high",
+      "featureTitle": "Build a Jobs Dashboard UI in React (Tailwind + Shadcn components) that lists jobs in a table with columns including at least taskName, priority, status, createdAt/updatedAt, and actions. Add filters for Status (pending/running/completed) and Priority (Low/Medium/High).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/jobs/JobsFilters.tsx",
+        "frontend/src/components/jobs/JobsTable.tsx",
+        "frontend/src/hooks/useJobs.ts",
+        "frontend/src/pages/JobsDashboard.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-per-job-run-job-action-in-the-dashboard-that-calls-the-backend-run-job-method-for-the-selected-job-id-and-reflects-status-changes-in-the-ui-disable-the-action-or-replace-it-with-a-spinner-label-while-a-job-is-running-and-ensure-the-ui-refreshes-after-completion",
+      "featureTitle": "Add a per-job “Run Job” action in the dashboard that calls the backend run-job method for the selected job id and reflects status changes in the UI. Disable the action (or replace it with a spinner/label) while a job is running, and ensure the UI refreshes after completion.",
+      "files": [
+        "frontend/src/components/jobs/RunJobButton.tsx",
+        "frontend/src/hooks/useJobs.ts",
+        "frontend/src/pages/JobsDashboard.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-job-detail-view-reachable-from-the-jobs-table-that-displays-all-job-fields-and-renders-the-payload-in-a-readable-format-pretty-printed-json-provide-navigation-back-to-the-dashboard",
+      "featureTitle": "Implement a Job Detail view reachable from the jobs table that displays all job fields and renders the payload in a readable format (pretty-printed JSON). Provide navigation back to the dashboard.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useJobs.ts",
+        "frontend/src/pages/JobDetail.tsx",
+        "frontend/src/pages/JobsDashboard.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-modern-visual-theme-across-the-frontend-layout-typography-spacing-component-styling-using-tailwind-shadcn-components-use-a-distinct-non-blue-non-purple-dominant-palette-and-keep-the-styling-consistent-across-list-detail-and-create-flows",
+      "featureTitle": "Apply a coherent, modern visual theme across the frontend (layout, typography, spacing, component styling) using Tailwind + Shadcn components. Use a distinct non-blue/non-purple-dominant palette and keep the styling consistent across list, detail, and create flows.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CreateJob.tsx",
+        "frontend/src/pages/JobDetail.tsx",
+        "frontend/src/pages/JobsDashboard.tsx"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-repository-ready-documentation-in-readme-md-covering-setup-instructions-implemented-tech-stack-react-motoko-job-data-model-schema-description-architecture-overview-frontend-canister-api-method-documentation-create-list-detail-run-webhook-behavior-and-configuration-and-an-ai-usage-log-section-tools-model-names-prompts-used-and-what-ai-helped-with",
+      "featureTitle": "Add repository-ready documentation in README.md covering: setup instructions, implemented tech stack (React + Motoko), job data model/schema description, architecture overview (frontend ↔ canister), API method documentation (create/list/detail/run), webhook behavior and configuration, and an AI usage log section (tools, model names, prompts used, and what AI helped with).",
+      "files": [
+        "frontend/README.md"
+      ],
+      "components": [
+        "http-outcalls@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

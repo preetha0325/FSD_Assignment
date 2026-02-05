@@ -1,0 +1,218 @@
+{
+  "kind": "build_request",
+  "title": "Job Scheduler & Automation Dashboard (React + Motoko) with Webhook on Completion",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Implement backend job persistence in the single Motoko actor, storing jobs with fields: id, taskName (Text), payload (Text containing JSON), priority (Low|Medium|High), status (pending|running|completed), createdAt, updatedAt, and completedAt (optional). New jobs must be created with status=\"pending\" and timestamps set appropriately.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-6"
+        ],
+        "quotes": [
+          "You are required to build a simplified version of this system — a Job Scheduler & Automation Dashboard — that allows users to create tasks, run them, track their status, and trigger webhooks when tasks complete.",
+          "When the user creates a job: Save it to the database with status = \"pending\"."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Creating a job results in a persisted record retrievable after page reload/canister calls.",
+        "A newly created job always has status=pending, createdAt set, updatedAt set, and completedAt unset.",
+        "Job payload is stored as a Text JSON string without backend-side parsing requirements."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Expose backend canister methods that provide the same functional capabilities as these REST endpoints: create job (POST /jobs), list jobs (GET /jobs), job detail (GET /jobs/:id), and run job (POST /run-job/:id). Ensure methods validate inputs and return clear success/error results.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "You must at least implement: 1. POST /jobs (create job) 2. GET /jobs (list jobs) 3. GET /jobs/:id (job detail) 4. POST /run-job/:id (simulate processing)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend can create a job, list jobs, fetch job detail by id, and run a job via canister calls.",
+        "Invalid job id returns a non-success result (no traps) and does not mutate state.",
+        "Priority and status values are constrained to the supported enums."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Implement the Job Runner behavior in the backend: when runJob is called for a job id, set status to \"running\" (reject if already running), wait ~3 seconds to simulate processing, then set status to \"completed\" and set completedAt; update updatedAt on each state transition.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-6"
+        ],
+        "quotes": [
+          "Create an endpoint: POST /run-job/:id Simulate a background job: Set status → \"running\" Wait 3 seconds (simulate processing) Set status → \"completed\"",
+          "Simulate a background job"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calling runJob for a pending job results in status running and then completed after ~3 seconds.",
+        "Calling runJob for an already running job returns an error and does not change timestamps.",
+        "updatedAt changes when status changes to running and again when it becomes completed; completedAt is set only when completed."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Trigger an outbound webhook when a job completes: send an HTTP POST request to a configurable webhook URL with JSON body containing jobId, taskName, priority, payload, and completedAt. Log the webhook request and the response (status code and response body or error) in a way that is observable for debugging (structured console logs and/or persisted logs).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "When job is completed, send POST request to a test URL: POST https://webhook.site/<your-id> Payload should include: jobId taskName priority payload completedAt Log webhook request/response (console or DB — your choice)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a job transitions to completed, exactly one webhook POST is attempted per completion event.",
+        "Webhook JSON payload includes all required fields and completedAt is an ISO-8601 formatted timestamp.",
+        "Webhook URL is configurable (not hard-coded to a specific webhook.site id).",
+        "Logs include the destination URL, request payload (or a redacted/summarized version), and response status/body or error message."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Build a frontend Create Job screen/component with a form containing: taskName (text input), payload (JSON textarea), and priority (Low/Medium/High). On submit, validate that payload is valid JSON client-side, then call the backend create-job method; on success, the new job must appear in the jobs list with status pending.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "1️⃣Create Job (UI + API) Fields: 1. taskName (string) 2. payload (JSON textarea) 3. priority (Low / Medium / High)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Submitting a valid form creates a job and navigates/updates UI such that the job is visible in the dashboard list.",
+        "Submitting invalid JSON in payload shows an inline validation error and does not call the backend.",
+        "Priority selector offers exactly Low, Medium, High."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Build a Jobs Dashboard UI in React (Tailwind + Shadcn components) that lists jobs in a table with columns including at least taskName, priority, status, createdAt/updatedAt, and actions. Add filters for Status (pending/running/completed) and Priority (Low/Medium/High).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3️⃣Dashboard to Track Jobs Create a React/Next.js dashboard with: 1. Table listing jobs 2. Filters: Status (pending/running/completed), Priority"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Jobs list renders rows based on backend list response.",
+        "Status and priority filters can be applied independently and together, updating the visible rows.",
+        "Table renders an empty state when there are no matching jobs."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Add a per-job “Run Job” action in the dashboard that calls the backend run-job method for the selected job id and reflects status changes in the UI. Disable the action (or replace it with a spinner/label) while a job is running, and ensure the UI refreshes after completion.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3. “Run Job” button → calls /run-job/:id"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking Run Job updates the row status to running, then completed after the simulated delay.",
+        "While status is running, the Run Job action is disabled and cannot be triggered again.",
+        "After completion, the UI shows completed status and completedAt (in detail view at minimum)."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Implement a Job Detail view reachable from the jobs table that displays all job fields and renders the payload in a readable format (pretty-printed JSON). Provide navigation back to the dashboard.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "4. Job detail view (show payload in readable format)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Selecting a job opens a detail page/view with all stored fields.",
+        "Payload renders as formatted JSON (monospace/preformatted) when valid JSON, and falls back to raw text if not parseable.",
+        "User can navigate back to the jobs list without losing filter context where feasible."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Apply a coherent, modern visual theme across the frontend (layout, typography, spacing, component styling) using Tailwind + Shadcn components. Use a distinct non-blue/non-purple-dominant palette and keep the styling consistent across list, detail, and create flows.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "UI quality matters. Use Tailwind."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary screens (Create Job, Dashboard, Job Detail) share consistent spacing, typography scale, and component styling.",
+        "Color palette is cohesive and not predominantly blue/purple.",
+        "UI is usable on both desktop and small screens (responsive layout for table/filter area)."
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Add repository-ready documentation in README.md covering: setup instructions, implemented tech stack (React + Motoko), job data model/schema description, architecture overview (frontend ↔ canister), API method documentation (create/list/detail/run), webhook behavior and configuration, and an AI usage log section (tools, model names, prompts used, and what AI helped with).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "README should include: Setup instructions Tech stack ER diagram or schema design Architecture explanation API documentation How webhook works AI usage log (as described above)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "README includes setup steps that a reviewer can follow to run the app locally on the Internet Computer toolchain.",
+        "README documents all job fields and status transitions.",
+        "README documents how to set/configure the webhook URL and what payload is sent.",
+        "README includes an AI usage log section with placeholders/content ready for the user to fill with exact prompts/models used."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; only introduce backend/migration.mo if an upgrade-safe state migration is required.",
+    "Do not edit files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose those components instead.",
+    "Use English for all user-facing UI text.",
+    "Do not add unsupported technologies (no Node/Express, no external SQL databases like MySQL/SQLite, no Next.js-specific server features, no WebSockets)."
+  ],
+  "nonGoals": [
+    "Implementing real background workers/cron scheduling beyond the simulated 3-second run behavior.",
+    "Third-party authentication providers (only Internet Identity is supported if auth is added later).",
+    "Deploying to Vercel/Render/Railway using Node server backends."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

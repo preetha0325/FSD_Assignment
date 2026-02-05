@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko canister managing job creation, status transitions, and webhook notifications with HTTP outcalls.",
+  "feature_evidence.json": "Feature evidence report mapping frontend files to feature requirements and components.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing responsibilities of each frontend file in the project.",
+  "frontend/index.css": "Global Tailwind base styles defining OKLCH color variables and dark mode tokens.",
+  "frontend/index.html": "Base HTML entry point loading the React app via main.tsx.",
+  "frontend/README.md": "Project documentation covering tech stack, features, and the job data model.",
+  "frontend/src/App.tsx": "Main React component managing navigation between dashboard, create-job form, and job detail views.",
+  "frontend/src/components/jobs/JobsFilters.tsx": "UI component providing status and priority filter controls for the jobs table.",
+  "frontend/src/components/jobs/JobsTable.tsx": "Table component rendering job rows with formatted fields and actions like view and run.",
+  "frontend/src/components/jobs/RunJobButton.tsx": "Renders a job run button that reflects running and completed states and triggers onRunJob when clicked.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches a backend actor based on the current identity and refreshes dependent queries when it changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication state, login, and logout through a React context using AuthClient.",
+  "frontend/src/hooks/useJobs.ts": "Defines react-query hooks to list, fetch, create, and run jobs through the backend actor with polling.",
+  "frontend/src/index.css": "Tailwind CSS setup defining global theme variables for light and dark modes.",
+  "frontend/src/lib/formatters.ts": "Utility functions formatting timestamps, job priorities, and statuses into labels and UI variants.",
+  "frontend/src/main.tsx": "App entrypoint initializing React Query and the Internet Identity provider.",
+  "frontend/src/pages/CreateJob.tsx": "Form page for creating a new job with JSON payload validation and mutation handling.",
+  "frontend/src/pages/JobDetail.tsx": "Displays detailed job information with formatted metadata, payload, and status, handling loading and errors.",
+  "frontend/src/pages/JobsDashboard.tsx": "React page that loads jobs, applies status/priority filters, shows job list with run action, and renders loading/error states using UI components.",
+  "frontend/tailwind.config.js": "Tailwind configuration defining theme extensions, custom colors, fonts, animations, and enabling typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state file describing schema version, project summary, and a list of implemented frontend job-management features with requirement mappings."
+}

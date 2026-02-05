@@ -1,0 +1,232 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a full-stack Job Scheduler & Automation Dashboard similar to the Dotix skill-test requirements, with an emphasis on choosing a supported stack and delivering a live, publishable deployment.",
+  "existing_features": [
+    {
+      "id": "feature-build-a-frontend-create-job-screen-component-with-a-form-containing-taskname-text-input-payload-json-textarea-and-priority-low-medium-high-on-submit-validate-that-payload-is-valid-json-client-side-then-call-the-backend-create-job-method-on-success-the-new-job-must-appear-in-the-jobs-list-with-status-pending",
+      "title": "Build a frontend Create Job screen/component with a form containing: taskName (text input), payload (JSON textarea), and priority (Low/Medium/High). On submit, validate that payload is valid JSON client-side, then call the backend create-job method; on success, the new job must appear in the jobs list with status pending.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-jobs-dashboard-ui-in-react-tailwind-shadcn-components-that-lists-jobs-in-a-table-with-columns-including-at-least-taskname-priority-status-createdat-updatedat-and-actions-add-filters-for-status-pending-running-completed-and-priority-low-medium-high",
+      "title": "Build a Jobs Dashboard UI in React (Tailwind + Shadcn components) that lists jobs in a table with columns including at least taskName, priority, status, createdAt/updatedAt, and actions. Add filters for Status (pending/running/completed) and Priority (Low/Medium/High).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-per-job-run-job-action-in-the-dashboard-that-calls-the-backend-run-job-method-for-the-selected-job-id-and-reflects-status-changes-in-the-ui-disable-the-action-or-replace-it-with-a-spinner-label-while-a-job-is-running-and-ensure-the-ui-refreshes-after-completion",
+      "title": "Add a per-job “Run Job” action in the dashboard that calls the backend run-job method for the selected job id and reflects status changes in the UI. Disable the action (or replace it with a spinner/label) while a job is running, and ensure the UI refreshes after completion.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-job-detail-view-reachable-from-the-jobs-table-that-displays-all-job-fields-and-renders-the-payload-in-a-readable-format-pretty-printed-json-provide-navigation-back-to-the-dashboard",
+      "title": "Implement a Job Detail view reachable from the jobs table that displays all job fields and renders the payload in a readable format (pretty-printed JSON). Provide navigation back to the dashboard.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-modern-visual-theme-across-the-frontend-layout-typography-spacing-component-styling-using-tailwind-shadcn-components-use-a-distinct-non-blue-non-purple-dominant-palette-and-keep-the-styling-consistent-across-list-detail-and-create-flows",
+      "title": "Apply a coherent, modern visual theme across the frontend (layout, typography, spacing, component styling) using Tailwind + Shadcn components. Use a distinct non-blue/non-purple-dominant palette and keep the styling consistent across list, detail, and create flows.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-repository-ready-documentation-in-readme-md-covering-setup-instructions-implemented-tech-stack-react-motoko-job-data-model-schema-description-architecture-overview-frontend-canister-api-method-documentation-create-list-detail-run-webhook-behavior-and-configuration-and-an-ai-usage-log-section-tools-model-names-prompts-used-and-what-ai-helped-with",
+      "title": "Add repository-ready documentation in README.md covering: setup instructions, implemented tech stack (React + Motoko), job data model/schema description, architecture overview (frontend ↔ canister), API method documentation (create/list/detail/run), webhook behavior and configuration, and an AI usage log section (tools, model names, prompts used, and what AI helped with).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create Job feature (UI + API): form with taskName, payload (JSON textarea), priority; persist job with status='pending'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Job Runner API: POST /run-job/:id to simulate background processing (set running, wait 3s, set completed)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Jobs dashboard (Next.js/React): table list, filters by status/priority, Run Job button, job detail view with readable payload; Tailwind UI (Shadcn preferred)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Outbound webhook trigger on job completion: POST to webhook.site with jobId, taskName, priority, payload, completedAt; log request/response",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement required REST API endpoints: POST /jobs, GET /jobs, GET /jobs/:id, POST /run-job/:id (+ optional POST /webhook-test)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Database schema & persistence using MySQL (jobs table with id, taskName, payload JSON, priority, status, createdAt, updatedAt)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Project/repo packaging: /frontend, /backend, README with setup, tech stack, schema/ERD, architecture, API docs, webhook explanation, AI usage log, meaningful commits",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Optional live deployment (provide live demo URL)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement persistent Job storage in the Motoko backend with the following fields: id, taskName (Text), payload (Text stored as JSON string), priority (Low|Medium|High), status (pending|running|completed), createdAt, updatedAt, and completedAt (optional). New jobs must be created with status=\"pending\".",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Expose backend APIs matching the required REST-style capabilities for jobs: create job, list jobs, get job detail, and run job by id. The frontend must be able to call these capabilities through the generated canister interface while keeping the same functional behavior as: POST /jobs, GET /jobs, GET /jobs/:id, POST /run-job/:id.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement the Job Runner behavior: when the user runs a job by id, update status from pending/completed to running (reject if already running), wait 3 seconds to simulate processing, then set status to completed and set completedAt. Ensure updatedAt is updated on each transition.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Trigger an outbound webhook when a job completes. Send an HTTP POST to a configurable webhook URL (defaulting to the user-provided webhook.site URL template) with JSON body containing: jobId, taskName, priority, payload, completedAt. Log webhook request and response (status code + response body or error) either to stable storage or structured console logs.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Build the frontend UI to create jobs: a form with taskName input, payload JSON textarea, and priority selector (Low/Medium/High). On submit, validate payload as JSON (client-side) and call the create-job API. After creation, show the new job in the dashboard list with status pending.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Build a Jobs Dashboard UI in React with Tailwind (and Shadcn components where appropriate): a table listing jobs with columns at least: taskName, priority, status, createdAt/updatedAt, and actions. Include filters for Status (pending/running/completed) and Priority (Low/Medium/High).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add a per-job “Run Job” action in the dashboard that calls the run-job API for that job id and reflects status changes in the UI (pending→running→completed). Disable or hide the action while a job is running.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Implement a Job Detail view that shows all job fields and renders payload in a readable format (pretty-printed JSON). Provide navigation from the jobs table to the detail view.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add a coherent, modern visual theme applied consistently across the app (layout, typography, spacing, component styling) using Tailwind + Shadcn. Avoid a blue/purple-dominant palette.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Provide project documentation suitable for a public GitHub repo: a README describing setup instructions, tech stack (as implemented here), schema/data model description (jobs fields and indexes if any), architecture overview (frontend↔canister), API documentation (how to call create/list/detail/run), webhook behavior and configuration, and an AI usage log section including model names and prompts used.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement backend job persistence in the single Motoko actor, storing jobs with fields: id, taskName (Text), payload (Text containing JSON), priority (Low|Medium|High), status (pending|running|completed), createdAt, updatedAt, and completedAt (optional). New jobs must be created with status=\"pending\" and timestamps set appropriately.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Expose backend canister methods that provide the same functional capabilities as these REST endpoints: create job (POST /jobs), list jobs (GET /jobs), job detail (GET /jobs/:id), and run job (POST /run-job/:id). Ensure methods validate inputs and return clear success/error results.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Implement the Job Runner behavior in the backend: when runJob is called for a job id, set status to \"running\" (reject if already running), wait ~3 seconds to simulate processing, then set status to \"completed\" and set completedAt; update updatedAt on each state transition.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Trigger an outbound webhook when a job completes: send an HTTP POST request to a configurable webhook URL with JSON body containing jobId, taskName, priority, payload, and completedAt. Log the webhook request and the response (status code and response body or error) in a way that is observable for debugging (structured console logs and/or persisted logs).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architectural_notes": [
+    "Frontend: Next.js (preferred) with Tailwind CSS; Shadcn UI preferred for components",
+    "Backend: Node.js with Express or Fastify; REST APIs",
+    "Database: MySQL (SQLite acceptable per spec, but MySQL requested); jobs table with JSON payload field",
+    "Job lifecycle: pending → running → completed; /run-job/:id simulates 3s processing delay",
+    "Webhook integration: outbound POST to webhook.site on completion; log webhook request/response",
+    "Repo structure: /frontend and /backend with top-level README including setup, ERD/schema, architecture, API docs, webhook behavior, AI usage log",
+    "Prioritize a stack and implementation approach that is fully supported by the build environment to ensure successful end-to-end delivery and live deployment."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "gameProjectType": "none",
+  "projectName": "Dotix Technologies — Job Scheduler & Automation System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

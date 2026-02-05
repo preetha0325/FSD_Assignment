@@ -1,0 +1,107 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T12:03:56.600Z",
+  "summary": "Diff adds a Motoko backend actor and a React UI (dashboard/create/detail) with polling and a run button. However, several backend requirements are not met (stable persistence, non-trapping error handling, 3-second run behavior in backend, webhook payload/logging/configurability), and some unrequested features were introduced (Internet Identity integration, extra status/methods).",
+  "missing_requirements": [
+    {
+      "id": "REQ-11",
+      "requirement": "Persist jobs in the single Motoko actor such that they are retrievable after page reload/canister calls (upgrade-safe persistence).",
+      "reason": "The backend stores jobs in an in-memory `Map` with `var nextId` and no stable variables or migration; this will not survive canister upgrades/reinstall and is not clearly upgrade-safe persistence.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Expose canister methods for create/list/detail/run that validate inputs and return clear success/error results; invalid job id must return a non-success result (no traps) and must not mutate state; constrain enums.",
+      "reason": "`getJob` and `runJob` use `Runtime.trap(...)` on not found / already running, which violates the \"no traps\" requirement and does not return a clear success/error result type. `createJob` returns `Job` directly and does not validate inputs (e.g., empty taskName/payload).",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Backend runJob must set status to running, wait ~3 seconds, then set to completed and set completedAt; reject if already running; update updatedAt on each transition.",
+      "reason": "`runJob` only transitions to `#running` and returns immediately; the 3-second wait and completion transition are implemented on the frontend (`useRunJob` waits and then calls `completeJob`), not inside the backend `runJob` method. Also rejection is implemented via trap rather than a non-success result.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useJobs.ts"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "On completion, trigger exactly one outbound webhook POST to a configurable URL with JSON body containing jobId, taskName, priority, payload, completedAt (ISO-8601). Log request and response (status code/body or error) observably; URL must be configurable (not hard-coded to a specific webhook.site id).",
+      "reason": "`sendWebhook` builds payload by concatenating `job.payload` with a debug string, not a JSON object with required fields, and uses `completedAt` as `?Int` debug_show rather than ISO-8601. It does not log destination URL, request, or response. Also a default URL is hard-coded (`defaultWebhookUrl = \"https://default-webhook.example.com\"`), and configurability exists only via `updateWebhookUrl` but without documented/validated behavior in diff. No evidence of ensuring exactly one attempt per completion event beyond the single call site.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "README.md must include setup instructions, tech stack, job schema, architecture overview, API docs (create/list/detail/run), webhook behavior/configuration, and an AI usage log section with placeholders/content.",
+      "reason": "A `frontend/README.md` is added, but the diff content is truncated and does not show the required AI usage log section or full API/webhook configuration documentation. Also the requirement specifies `README.md` at repo root; only `frontend/README.md` is evidenced here.",
+      "evidence": [
+        "frontend/README.md"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication hooks/provider and identity-aware actor creation.",
+      "reason": "Auth was explicitly a non-goal (“only Internet Identity is supported if auth is added later”) and no requirement requested adding authentication now; diff introduces `useInternetIdentity` and wraps the app with `InternetIdentityProvider`.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/main.tsx"
+      ]
+    },
+    {
+      "description": "Additional backend job status `#deleted` and related frontend formatting for it.",
+      "reason": "Requirements constrain status to pending|running|completed; diff adds an extra `#deleted` status and UI formatting for it without being requested.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/lib/formatters.ts"
+      ]
+    },
+    {
+      "description": "Separate backend method `completeJob` and frontend-driven job completion timing.",
+      "reason": "Requirements specify `runJob` performs the simulated delay and completion in backend; diff adds a separate `completeJob` method and has the frontend sleep 3 seconds then call it.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useJobs.ts"
+      ]
+    },
+    {
+      "description": "Footer credit/link to caffeine.ai and heart symbol in UI.",
+      "reason": "Not requested by any requirement and adds extra branding/user-facing text beyond the spec.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.76,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/README.md",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/jobs/JobsFilters.tsx",
+    "frontend/src/components/jobs/JobsTable.tsx",
+    "frontend/src/components/jobs/RunJobButton.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useJobs.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/formatters.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CreateJob.tsx",
+    "frontend/src/pages/JobDetail.tsx",
+    "frontend/src/pages/JobsDashboard.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

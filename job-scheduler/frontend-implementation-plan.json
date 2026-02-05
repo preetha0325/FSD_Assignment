@@ -1,0 +1,184 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Job Scheduler & Automation Dashboard — Frontend (React + Tailwind + shadcn/ui)",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Create Job screen with JSON payload validation and backend create call; new job appears as pending in list.",
+      "acceptanceCriteria": [
+        "Submitting a valid form creates a job and navigates/updates UI such that the job is visible in the dashboard list.",
+        "Submitting invalid JSON in payload shows an inline validation error and does not call the backend.",
+        "Priority selector offers exactly Low, Medium, High."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CreateJob.tsx",
+          "operation": "create",
+          "description": "Create the Create Job screen using Tailwind + shadcn-ui form primitives (e.g., Button, Input, Textarea, Select) with client-side JSON validation for payload and a submit handler that calls the backend createJob capability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useJobs.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching jobs list and creating a job (invalidate/refetch list on success) to ensure the newly created pending job appears in the dashboard. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/backend.ts",
+          "operation": "modify",
+          "description": "Implement a typed frontend backend client wrapper that exposes createJob/getJobs/getJob/runJob using the project’s core-infrastructure connection configuration, so Create Job can call createJob. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with navigation between Dashboard and Create Job, and wire Create Job into the main view switching so it is reachable from the UI and can redirect back to Dashboard after successful creation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Jobs Dashboard table with filters for status and priority using Tailwind + shadcn components.",
+      "acceptanceCriteria": [
+        "Jobs list renders rows based on backend list response.",
+        "Status and priority filters can be applied independently and together, updating the visible rows.",
+        "Table renders an empty state when there are no matching jobs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/JobsDashboard.tsx",
+          "operation": "create",
+          "description": "Build the Jobs Dashboard screen that renders a jobs table (taskName, priority, status, createdAt, updatedAt, actions) and provides Status/Priority filters using shadcn-ui components (e.g., Table, Select, Badge). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/jobs/JobsTable.tsx",
+          "operation": "create",
+          "description": "Create a reusable JobsTable component for rendering rows, empty states, and action slots, composed with Tailwind + shadcn-ui table primitives. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/jobs/JobsFilters.tsx",
+          "operation": "create",
+          "description": "Create a JobsFilters component for Status and Priority filters (independent + combined), emitting filter state to the dashboard. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useJobs.ts",
+          "operation": "modify",
+          "description": "Extend jobs hooks to support list fetching refresh behaviors needed by the dashboard (including refetch triggers after running a job). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Dashboard page into the app shell as the default view and ensure navigation highlights/links to it. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Per-job Run Job action that calls backend runJob and reflects running/completed status changes in the UI.",
+      "acceptanceCriteria": [
+        "Clicking Run Job updates the row status to running, then completed after the simulated delay.",
+        "While status is running, the Run Job action is disabled and cannot be triggered again.",
+        "After completion, the UI shows completed status and completedAt (in detail view at minimum)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/jobs/RunJobButton.tsx",
+          "operation": "create",
+          "description": "Implement a Run Job action control that calls the backend runJob capability, disables while running, and surfaces loading state via shadcn-ui Button styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/JobsDashboard.tsx",
+          "operation": "modify",
+          "description": "Integrate RunJobButton into each table row; ensure UI refreshes after completion (e.g., refetch list on success and/or timed refresh while running) so the row transitions from running to completed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useJobs.ts",
+          "operation": "modify",
+          "description": "Add a runJob mutation hook and list invalidation/refetch logic to keep dashboard data consistent during and after runs. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Job Detail view showing all fields with pretty-printed JSON payload and navigation back to dashboard.",
+      "acceptanceCriteria": [
+        "Selecting a job opens a detail page/view with all stored fields.",
+        "Payload renders as formatted JSON (monospace/preformatted) when valid JSON, and falls back to raw text if not parseable.",
+        "User can navigate back to the jobs list without losing filter context where feasible."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/JobDetail.tsx",
+          "operation": "create",
+          "description": "Create a Job Detail view that loads a single job via backend getJob, displays all fields, and renders payload as pretty-printed JSON when parseable (fallback to raw text). Use Tailwind + shadcn-ui Card/Badge/Button primitives for layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/JobsDashboard.tsx",
+          "operation": "modify",
+          "description": "Wire job row selection (e.g., clickable taskName/details action) to open the Job Detail view and pass along current filter context so it can be restored on back navigation where feasible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add app-level navigation/state to support switching between Dashboard, Create Job, and Job Detail views, including a Back-to-Dashboard action that restores prior dashboard filter state when possible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useJobs.ts",
+          "operation": "modify",
+          "description": "Add a hook for fetching a single job by id and share formatting helpers as needed for timestamps/payload rendering. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Apply a cohesive modern theme (non-blue/non-purple dominant) across Create, Dashboard, Detail using Tailwind + shadcn.",
+      "acceptanceCriteria": [
+        "All primary screens (Create Job, Dashboard, Job Detail) share consistent spacing, typography scale, and component styling.",
+        "Color palette is cohesive and not predominantly blue/purple.",
+        "UI is usable on both desktop and small screens (responsive layout for table/filter area)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create/define global Tailwind layers and shadcn-style CSS variables, choosing a distinct non-blue/non-purple-dominant palette (e.g., warm neutrals + green/orange accents) and consistent typography defaults used across all screens. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement a consistent layout wrapper (header, content width, spacing) and shared typography/spacing patterns for Dashboard/Create/Detail screens using Tailwind utilities and shadcn-ui composed components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/JobsDashboard.tsx",
+          "operation": "modify",
+          "description": "Ensure responsive behavior for filters + table area (stacking on small screens, scroll handling) and consistent visual styling (badges, statuses) aligned with the theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CreateJob.tsx",
+          "operation": "modify",
+          "description": "Align Create Job form spacing, labels, validation messages, and button hierarchy with the shared theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/JobDetail.tsx",
+          "operation": "modify",
+          "description": "Align Job Detail layout (cards/sections, payload formatting area) and action buttons with the shared theme. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Add repository-ready documentation for setup, architecture, API methods, webhook behavior, and AI usage log (frontend-scoped doc file in this plan).",
+      "acceptanceCriteria": [
+        "README includes setup steps that a reviewer can follow to run the app locally on the Internet Computer toolchain.",
+        "README documents all job fields and status transitions.",
+        "README documents how to set/configure the webhook URL and what payload is sent.",
+        "README includes an AI usage log section with placeholders/content ready for the user to fill with exact prompts/models used."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/README.md",
+          "operation": "create",
+          "description": "Create documentation covering setup (frontend + canister assumptions), tech stack (React + Motoko), job data model (fields/status transitions), architecture overview (frontend ↔ canister calls), frontend usage of create/list/detail/run capabilities, webhook configuration notes (as surfaced to users), and an AI usage log section with placeholders for model/tooling/prompts."
+        }
+      ]
+    }
+  ]
+}
